@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-Site Info Santé</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- HEADER -->
+    <header class="bg-blue-600 text-white p-6 shadow-md">
+        <h1 class="text-3xl font-bold text-center">Mini-Site Info Santé</h1>
+        <p class="text-center text-sm mt-2">Votre santé, notre priorité</p>
+    </header>
+
+    <!-- MENU -->
+    <nav class="bg-white shadow-md flex justify-center p-4 gap-6">
+        <a href="acceil.php" class="text-blue-600 font-semibold hover:text-blue-800">Accueil</a>
+        <a href="fiche_santer.php" class="text-blue-600 font-semibold hover:text-blue-800">Santé</a>
+        <a href="contact.php" class="text-blue-600 font-semibold hover:text-blue-800">Contact</a>
+    </nav>
+s
+    <!-- SECTION PRINCIPALE -->
+    <main class="max-w-4xl mx-auto p-6">
+
+        <h2 class="text-2xl font-bold text-blue-600 mb-4">Bienvenue sur Info Santé</h2>
+        <p class="mb-6">
+            Retrouvez ici des conseils simples, des informations fiables et des astuces
+            pour rester en bonne santé chaque jour.
+        </p>
+
+        <!-- CARTES D'INFO -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Paludisme -->
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h3 class="text-xl font-bold mb-2 text-blue-600">Paludisme</h3>
+                <p class="text-sm mb-4">
+                    Le <strong>paludisme</strong> est une maladie transmise par le moustique
+                    <strong>Anopheles</strong>. Elle peut devenir grave sans traitement rapide.
+                </p>
+                <a href="paludisme.html"
+                   class="text-blue-600 font-semibold hover:underline">
+                    En savoir plus →
+                </a>
+            </div>
+
+            <!-- Nutrition -->
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h3 class="text-xl font-bold mb-2 text-blue-600">Nutrition</h3>
+                <p class="text-sm mb-4">
+                    Mangez équilibré : fruits, légumes, eau, moins de sucre et de sel.
+                </p>
+                <a href="nutrition.html"
+                   class="text-blue-600 font-semibold hover:underline">
+                    En savoir plus →
+                </a>
+            </div>
+
+            <!-- Hygiène -->
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h3 class="text-xl font-bold mb-2 text-blue-600">Hygiène</h3>
+                <p class="text-sm mb-4">
+                    Se laver régulièrement les mains réduit la propagation des microbes.
+                </p>
+                <a href="hygiene.html"
+                   class="text-blue-600 font-semibold hover:underline">
+                    En savoir plus →
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-600 text-white text-center p-4 mt-6">
+        <p>&copy; 2025 Mini-Site Info Santé - Créé par Salim</p>
+    </footer>
+
+</body>
+</html>

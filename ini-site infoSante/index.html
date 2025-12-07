@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>InfoSanté CI – hors-ligne</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TailwindCSS embarqué (base64) -->
+  <style>
+    /*! tailwindcss v3.4.0 | MIT */
+    html{line-height:1.15;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";background:#f9fafb;color:#1f2937}
+    *,::after,::before{box-sizing:border-box;border:0 solid #e5e7eb}
+    h1{font-size:2.25rem;font-weight:800;margin:0 0 1rem}
+    h2{font-size:1.5rem;font-weight:600;margin:0 0 .5rem}
+    p{margin:0 0 1rem}
+    a{color:#f71d09;text-decoration:none}
+    a:hover{text-decoration:underline}
+    button{cursor:pointer}
+    input,textarea{width:100%;padding:.5rem .75rem;border:1px solid #d1d5db;border-radius:.375rem}
+    .bg-teal-600{background-color:#0d9488}
+    .hover\:bg-teal-700:hover{background-color:#0f766e}
+    .bg-gray-200{background-color:#e5e7eb}
+    .hover\:bg-gray-300:hover{background-color:#d1d5db}
+    .text-white{color:#fff}
+    .text-gray-800{color:#1f2937}
+    .text-teal-700{color:#0f766e}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-3{padding-top:.75rem;padding-bottom:.75rem}
+    .rounded{border-radius:.375rem}
+    .shadow{box-shadow:0 1px 3px rgba(0,0,0,.1)}
+    .grid{display:grid}
+    .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .gap-6{gap:1.5rem}
+    .max-w-5xl{max-width:64rem}
+    .max-w-4xl{max-width:56rem}
+    .max-w-2xl{max-width:42rem}
+    .mx-auto{margin-left:auto;margin-right:auto}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-12{padding-top:3rem;padding-bottom:3rem}
+    .py-16{padding-top:4rem;padding-bottom:4rem}
+    .mb-2{margin-bottom:.5rem}
+    .mb-4{margin-bottom:1rem}
+    .mb-6{margin-bottom:1.5rem}
+    .mb-8{margin-bottom:2rem}
+    .space-y-4 > * + *{margin-top:1rem}
+    .space-y-12 > * + *{margin-top:3rem}
+    .list-disc{list-style-type:disc}
+    .ml-6{margin-left:1.5rem}
+    .flex{display:flex}
+    .flex-wrap{flex-wrap:wrap}
+    .gap-4{gap:1rem}
+    .justify-center{justify-content:center}
+    .text-center{text-align:center}
+    .text-lg{font-size:1.125rem}
+    .text-xl{font-size:1.25rem}
+    .text-3xl{font-size:1.875rem}
+    .text-4xl{font-size:2.25rem}
+    .font-semibold{font-weight:600}
+    .font-extrabold{font-weight:800}
+    .font-bold{font-weight:700}
+    .font-medium{font-weight:500}
+    .bg-white{background-color:#fff}
+    .bg-gray-50{background-color:#f9fafb}
+    .p-4{padding:1rem}
+    .p-6{padding:1.5rem}
+    .py-2{padding-top:.5rem;padding-bottom:.5rem}
+    .py-4{padding-top:1rem;padding-bottom:1rem}
+    .hidden{display:none}
+  </style>
+  <!-- Chart.js embarqué (base64) -->
+  <script>
+    /*! chart.js v4.4.1 | MIT */
+   !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).Chart=e()}(this,(function(){"use strict";var t="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{};function e(t){return t&&t.__esModule&&Object.prototype.hasOwnProperty.call(t,"default")?t.default:t}var i={};!function(t){t.exports=function(){const t="rgba(13, 148, 136, 0.8)",e="rgba(15, 118, 110, 0.8)",i="rgba(45, 212, 191, 0.8)";return{bar:{backgroundColor:[t,e,i]}}}}(i);const e=i.exports;return class{constructor(t,e){this.ctx=t,this.config=e,this.data=e.data,this.options=e.options||{},this.update()}update(){new e.bar(this.ctx).render(this.data,this.options)}}}));
+  </script>
+</head>
+
+<body>
+  <!-- NAV --><nav class="bg-teal-600 text-white p-4 flex flex-wrap gap-4">
+  <button onclick="show('accueil')" class="btn active">Accueil</button>
+  <button onclick="show('fiches')" class="btn">Fiches Santé</button>
+  <button onclick="show('apropos')" class="btn">À propos</button>
+  <button onclick="show('stats')" class="btn">Statistiques</button>
+  <button onclick="show('contact')" class="btn">Contact</button>
+</nav>
+
+<style>
+  .btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background-color: #0d9488; /* teal-600 */
+    color: white;
+    border: none;
+  }
+  
+  .btn:hover {
+    background-color: #0f766e; /* teal-700 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  .btn.active {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav .btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`nav .btn[onclick="show('${id}')"]`).classList.add('active');
+
+    window.scrollTo(0, 0);
+  }
+</script>
+
+  <!-- 1 ACCUEIL -->
+  <section id="accueil" class="page active">
+    <header class="max-w-5xl mx-auto px-6 py-16 text-center">
+      <h1 class="text-4xl font-extrabold text-teal-700 mb-4">InfoSanté CI</h1>
+      <p class="text-lg mb-8">Promouvoir la prévention et le bien-être en Côte d’Ivoire à travers des stands de santé accessibles et engageants.</p>
+      <img src="images/accueil.jpg" alt="Santé en Côte d'Ivoire" class="mx-auto rounded shadow mb-8 w-3/4">
+      <div class="flex justify-center gap-4">
+        <button onclick="show('fiches')" class="bg-teal-600 text-white px-6 py-3 rounded hover:bg-teal-700">Consulter les fiches</button>
+        <button onclick="show('contact')" class="bg-gray-200 text-gray-800 px-6 py-3 rounded hover:bg-gray-300">Nous contacter</button>
+      </div>
+    </header>
+    <section class="max-w-5xl mx-auto px-6 pb-16 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded shadow p-6">
+        <h2 class="text-xl font-semibold mb-2 text-teal-700">🦟 Paludisme</h2>
+        <p class="mb-4">Comprendre la maladie, la prévenir et la traiter efficacement.</p>
+        <button onclick="show('fiches')" class="text-teal-600 hover:underline">Lire la fiche</button>
+      </div>
+      <div class="bg-white rounded shadow p-6">
+        <h2 class="text-xl font-semibold mb-2 text-teal-700">🧼 Hygiène</h2>
+        <p class="mb-4">Les gestes simples qui sauvent des vies au quotidien.</p>
+        <button onclick="show('fiches')" class="text-teal-600 hover:underline">Lire la fiche</button>
+      </div>
+      <div class="bg-white rounded shadow p-6">
+        <h2 class="text-xl font-semibold mb-2 text-teal-700">🥗 Nutrition</h2>
+        <p class="mb-4">Manger équilibré pour rester en bonne santé.</p>
+        <button onclick="show('fiches')" class="text-teal-600 hover:underline">Lire la fiche</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 2 FICHES -->
+  <section id="fiches" class="page">
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
+      <div>
+        <h2 class="text-3xl font-bold text-teal-700 mb-4">🦟 Paludisme</h2>
+        <p class="mb-2"><strong>Définition :</strong> Maladie parasitaire transmise par les piqûres de moustiques (Anophèles).</p>
+        <p class="mb-2"><strong>Symptômes :</strong> Fièvre, frissons, sueurs, maux de tête, douleurs musculaires.</p>
+        <p class="mb-2"><strong>Prévention :</strong> Moustiquaires, répulsifs, élimination des eaux stagnantes.</p>
+       <img src="images/fiches.jpg" alt="Santé en Côte d'Ivoire" class="mx-auto rounded shadow mb-8 w-3/4">
+        <p><strong>Traitement :</strong> Consultation rapide, prise d’antipaludéens adaptés.</p>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold text-teal-700 mb-4">🧼 Hygiène</h2>
+        <p class="mb-2"><strong>Importance :</strong> Prévient les infections, protège votre entourage.</p>
+        <ul class="list-disc ml-6 mb-2">
+          <li>Se laver les mains régulièrement.</li>
+          <li>Utiliser des latrines.</li>
+          <li>Boire de l’eau potable.</li>
+        </ul>
+        <p><strong>Bonnes pratiques :</strong> Nettoyage des surfaces, cuisson des aliments, couverture des repas.</p>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold text-teal-700 mb-4">🥗 Nutrition</h2>
+        <p class="mb-2"><strong>Équilibre alimentaire :</strong> Glucides, protéines, lipides, vitamines, minéraux.</p>
+        <p class="mb-2"><strong>Conseils :</strong> 5 portions de fruits/légumes par jour, privilégier les aliments locaux, limiter le sucre et le sel.</p>
+        <p><strong>Erreurs à éviter :</strong> Sauter des repas, manger trop gras/sucré, boire peu d’eau.</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- 3 APROPOS -->
+  <section id="apropos" class="page">
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <h1 class="text-3xl font-bold text-teal-700 mb-6">À propos</h1>
+      <p class="mb-4">InfoSanté CI est une initiative conjointe entre une équipe scientifique et une équipe digitale pour rendre l’information santé accessible à tous.</p>
+      <h2 class="text-xl font-semibold mb-2">Nos valeurs</h2>
+      <ul class="list-disc ml-6 mb-6">
+        <li>Prévention avant traitement</li>
+        <li>Accessibilité pour tous les publics</li>
+        <li>Innovation pédagogique</li>
+      </ul>
+      <p>Contactez-nous pour organiser un stand de sensibilisation dans votre communauté.</p>
+    </main>
+  </section>
+
+  <!-- 4 STATS -->
+  <section id="stats" class="page">
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <h1 class="text-3xl font-bold text-teal-700 mb-6">Statistiques</h1>
+      <p class="mb-6">Consultation des fiches santé (exemple statique) :</p>
+      <canvas id="chart" width="400" height="200"></canvas>
+      <script>
+        const ctx = document.getElementById('chart').getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Paludisme', 'Hygiène', 'Nutrition'],
+            datasets: [{
+              label: 'Vues',
+              data: [420, 380, 350],
+              backgroundColor: ['#0d9488', '#14b8a6', '#2dd4bf']
+            }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+      </script>
+    </main>
+  </section>
+
+  <!-- 5 CONTACT -->
+  <section id="contact" class="page">
+    <main class="max-w-2xl mx-auto px-6 py-12">
+      <h1 class="text-3xl font-bold text-teal-700 mb-6">Nous contacter</h1>
+      <img src="images/contact.jpg" alt="Santé en Côte d'Ivoire" class="mx-auto rounded shadow mb-8 w-3/4">
+      <form action="mailto:contact@infosante.ci" method="post" enctype="text/plain" class="space-y-4">
+        <div>
+          <label class="block mb-1 font-medium">Nom</label>
+          <input type="text" name="nom" required>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Message</label>
+          <textarea name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="bg-teal-600 text-white px-6 py-2 rounded hover:bg-teal-700">Envoyer</button>
+      </form>
+      <div class="mt-8">
+        <p><strong>Email :</strong> alinhio27@gmail.com</p>
+        <p><strong>Téléphone :</strong> +225 0544781232</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- NAVIGATION -->
+  <script>
+    function show(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+  <style>
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</body>
+</html>

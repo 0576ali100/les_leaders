@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Mini-Site Info Santé{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <header class="bg-blue-600 text-white p-6 shadow-md">
+    <h1 class="text-3xl font-bold text-center">Mini-Site Info Santé</h1>
+    <p class="text-center text-sm mt-1">Votre santé, notre priorité</p>
+  </header>
+
+  <nav class="bg-white shadow-md flex justify-center gap-6 p-4">
+    <a class="text-blue-600 font-semibold hover:underline" href="contact.html">Accueil</a>
+    <a class="text-blue-600 font-semibold hover:underline" href="{{ url_for('fiche_sante') }}">Fiches santé</a>
+    <a class="text-blue-600 font-semibold hover:underline" href="fiche_santer.html">Contact</a>
+  </nav>
+
+  <main class="max-w-4xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-blue-600 text-white text-center p-4 mt-6">
+    &copy; 2025 Mini-Site Info Santé – Créé par Salim
+  </footer>
+</body>
+</html>
